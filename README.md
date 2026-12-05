@@ -29,7 +29,7 @@ This program utilizes an automated lookup pipeline powered by [PubChemPy](https:
 | Feature | Description | Usage Example |
 | :--- | :--- | :--- |
 | **Single Entry** | Query a compound by common name, IUPAC name, or formula. | `Acetic acid`, `ethanoic acid` or `CH3COOH` |
-| **Batch Entry** | Queue multiple compounds simultaneously using semicolon delimiters. | `Acetone; Ethanol; Benzene` |
+| **Batch Entry** | Queue multiple compounds simultaneously using semicolon delimiters. | `Acetone; Dimethyl mercury; Propylamine` |
 
 ### 2. Label Customization Menu (`Settings`)
 | Setting | Range / Options | Description |
