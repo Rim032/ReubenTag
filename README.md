@@ -21,7 +21,7 @@ $$/   $$/  $$$$$$$/  $$$$$$/  $$$$$$$/   $$$$$$$/ $$/   $$/  $$/  $$$$$$$/  $$$$
 
 ## Description
 
-This program utilizes an automated lookup pipeline powered by [PubChemPy](https://pubchempy.readthedocs.io/) and [PUG View](https://pubchem.ncbi.nlm.nih.gov/docs/pug-view) to query compound identifiers, resolve CAS numbers, retrieve molecular formulas and weights, and parse official GHS hazard classifications. Retrieved data is dynamically formatted and compiled into multi-page PDF sheets via `fpdf2`, complete with GHS hazard pictograms. Supporting batch semicolon-separated entry, customizable typography, and optional handwritten inventory fields, it serves as a practical, easy-to-use, and free labeling tool for laboratories and chemical stockrooms for labeling reagents stored in everything from 5 mL vials to 4 L containers.
+This program utilizes an automated lookup pipeline powered by [PubChemPy](https://pubchempy.readthedocs.io/) and [PUG View](https://pubchem.ncbi.nlm.nih.gov/docs/pug-view) to query compound identifiers, resolve CAS numbers, retrieve molecular formulas and weights, and parse official GHS hazard classifications. Retrieved data is dynamically formatted and compiled into multi-page PDF sheets via `fpdf2`, complete with GHS hazard pictograms. Supporting batch semicolon-separated entry, customizable typography, and optional handwritten inventory fields, it serves as a practical, easy-to-use, and free labeling tool for laboratories for labeling reagents stored in everything from 5 mL vials to 4 L containers.
 
 ## Features & Settings
 
