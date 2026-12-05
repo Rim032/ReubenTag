@@ -35,7 +35,7 @@ This program utilizes an automated lookup pipeline powered by [PubChemPy](https:
 | Setting | Range / Options | Description |
 | :--- | :--- | :--- |
 | **Font Size** | `8` – `16` pt (Default: `11`) | Adjusts the primary text size for compound names, CAS numbers, and formulas. |
-| **Image Size** | `10` – `18` mm (Default: `14`) | Scales the rendered dimensions of the GHS hazard pictograms. |
+| **Image Size** | `10` – `18` (Default: `14`) | Scales the rendered dimensions of the GHS hazard pictograms. |
 | **Font Selection** | `Times`, `Arial`, `Courier`, `Helvetica` | Sets the typeface used across the generated PDF label sheet. |
 | **Include Written Segments** | Toggle (`True` / `False`) | Appends blank write-in fields for *Manufacturer*, *Date Received*, *Purity*, *Storage Temp.*, and *Notes*. |
 
