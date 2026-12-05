@@ -28,7 +28,7 @@ This program utilizes an automated lookup pipeline powered by [PubChemPy](https:
 ### 1. Compound Input & Queue Management
 | Feature | Description | Usage Example |
 | :--- | :--- | :--- |
-| **Single Entry** | Query a compound by common name, IUPAC name, or formula. | `Acetone` or `C3H6O` |
+| **Single Entry** | Query a compound by common name, IUPAC name, or formula. | `Acetic acid` or `CH3COOH` |
 | **Batch Entry** | Queue multiple compounds simultaneously using semicolon delimiters. | `Acetone; Ethanol; Benzene` |
 
 ### 2. Label Customization Menu (`Settings`)
