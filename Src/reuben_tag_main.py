@@ -11,7 +11,7 @@ import time
 
 APP_NAME: str = "ReubenTag - Chemical Labeling Tool"
 APP_LAST_UPDATED: str = "12/9/2026"
-APP_VERSION: str = "0.90"
+APP_VERSION: str = "0.92"
 APP_AUTHOR: str = "Rim032"
 
 PDF_NAME: str = f"untitled_chemical_label_sheet"
@@ -24,7 +24,7 @@ SETTINGS_MIN_FONT_SIZE: int = 8
 SETTINGS_MAX_IMG_SIZE: int = 18
 SETTINGS_MIN_IMG_SIZE: int = 10
 GUI_BACKGROUND_COLOR: str = "#ba1833" #ba1833 #32a852 #c443aa
-SETTINGS_FONT_SELECTION: list[str] = ["Times", "Arial", "Courier", "Helvetica"]
+SETTINGS_FONT_SELECTION: list[str] = ["Times", "Courier", "Helvetica"]
  
 PDF_X_BUFF: int = 128
 PDF_Y_BUFF: int = 32
@@ -88,6 +88,9 @@ def process_id_list(compound_ids: str) -> list[str]:
 
     return formatted_compounds
         
+        
+        
+
 
 def format_ghs_list(hazard_list: list[str]) -> list[str]:
     if hazard_list is None:
