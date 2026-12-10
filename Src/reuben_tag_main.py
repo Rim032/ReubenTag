@@ -10,7 +10,7 @@ import time
 
 
 APP_NAME: str = "ReubenTag - Chemical Labeling Tool"
-APP_LAST_UPDATED: str = "12/4/2026"
+APP_LAST_UPDATED: str = "12/9/2026"
 APP_VERSION: str = "0.90"
 APP_AUTHOR: str = "Rim032"
 
@@ -29,6 +29,9 @@ SETTINGS_FONT_SELECTION: list[str] = ["Times", "Arial", "Courier", "Helvetica"]
 PDF_X_BUFF: int = 128
 PDF_Y_BUFF: int = 32
 PDF_NP_LIMIT: int = 9
+
+PUBCHEM_SVR_CALL_COUNT: int = 0
+PUBCHEM_SVR_WARNING_COUNT: int = 0
 
 log_types: list = [
     "LOG",
@@ -85,9 +88,6 @@ def process_id_list(compound_ids: str) -> list[str]:
 
     return formatted_compounds
         
-        
-        
-
 
 def format_ghs_list(hazard_list: list[str]) -> list[str]:
     if hazard_list is None:
@@ -146,13 +146,12 @@ class CompoundDataFetcher():
         if compound_name is None:
             print_log(1, "Invalid compound name passed.")
             return
-
-        if not hasattr(self, "_last_pubchem_call"):
-            self._last_pubchem_call = 0.0
-        elapsed = time.monotonic() - self._last_pubchem_call
-        if elapsed < 0.25:
-            time.sleep(0.25 - elapsed)
-        self._last_pubchem_call = time.monotonic()
+        
+        global PUBCHEM_SVR_CALL_COUNT
+        global PUBCHEM_SVR_WARNING_COUNT
+        
+        if PUBCHEM_SVR_CALL_COUNT % 25 == 0:
+            time.sleep(5)
 
         try:
             pcp_comp_results: list = pcp.get_compounds(compound_name, 'name')
@@ -161,11 +160,21 @@ class CompoundDataFetcher():
                 comp_cas_number = self.format_name_to_cas(comp_info.synonyms)
                 
                 arranged_data: list[str] = [comp_info.synonyms[0].capitalize(), comp_cas_number, comp_info.molecular_formula, comp_info.molecular_weight]
+                PUBCHEM_SVR_CALL_COUNT += 1
                 return arranged_data
         except Exception as err:
-            print_log(1, f"API Issue. {err}.")
+            error_msg: str = str(err)
+            print_log(1, f"API Issue. {error_msg}.")
+            if "503" in error_msg or "429" in error_msg:
+                PUBCHEM_SVR_WARNING_COUNT += 1
+                resting_time: int = 15*PUBCHEM_SVR_WARNING_COUNT
 
+                print_log(2, f"Temporarily resting PubChem requests for {resting_time} seconds due to overwhelming traffic.")
+                if PUBCHEM_SVR_WARNING_COUNT > 4:
+                    PUBCHEM_SVR_WARNING_COUNT = 0
+                time.sleep(resting_time)
 
+   
     def format_name_to_cas(self, synonym_list: list) -> str:
         if synonym_list is None:
             print_log(1, "Invalid PubChem synonym list passed.")
